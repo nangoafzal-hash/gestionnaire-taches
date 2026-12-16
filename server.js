@@ -2,15 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const pool = require('./db');
 const authRoutes = require('./routes/auth');
+const verifierToken = require('./middleware/auth');
 
 const app = express();
 app.use(express.json());
+
 app.use('/api/auth', authRoutes);
 
-// Temporaire : sera remplacé par l'utilisateur connecté à l'étape 5
-const USER_ID_TEMPORAIRE = 1;
-
-app.get('/api/tasks', async (req, res) => {
+app.get('/api/tasks', verifierToken, async (req, res) => {
   try {
     const { statut } = req.query;
     let resultat;
@@ -18,12 +17,12 @@ app.get('/api/tasks', async (req, res) => {
     if (statut) {
       resultat = await pool.query(
         'SELECT * FROM tasks WHERE user_id = $1 AND statut = $2 ORDER BY id',
-        [USER_ID_TEMPORAIRE, statut]
+        [req.user.id, statut]
       );
     } else {
       resultat = await pool.query(
         'SELECT * FROM tasks WHERE user_id = $1 ORDER BY id',
-        [USER_ID_TEMPORAIRE]
+        [req.user.id]
       );
     }
 
@@ -34,7 +33,7 @@ app.get('/api/tasks', async (req, res) => {
   }
 });
 
-app.post('/api/tasks', async (req, res) => {
+app.post('/api/tasks', verifierToken, async (req, res) => {
   const {
     titre,
     description = null,
@@ -52,7 +51,7 @@ app.post('/api/tasks', async (req, res) => {
       `INSERT INTO tasks (user_id, titre, description, statut, priorite, date_limite)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING *`,
-      [USER_ID_TEMPORAIRE, titre, description, statut, priorite, date_limite]
+      [req.user.id, titre, description, statut, priorite, date_limite]
     );
     res.status(201).json(resultat.rows[0]);
   } catch (erreur) {
