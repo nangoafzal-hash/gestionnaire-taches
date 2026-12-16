@@ -1,9 +1,11 @@
 require('dotenv').config();
 const express = require('express');
 const pool = require('./db');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 app.use(express.json());
+app.use('/api/auth', authRoutes);
 
 // Temporaire : sera remplacé par l'utilisateur connecté à l'étape 5
 const USER_ID_TEMPORAIRE = 1;
