@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f1efe8;
+  color: #2c2c2a;
+}
+
+/* Barre du haut */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 24px;
+  background: #0f6e56;
+  color: #fff;
+}
+.marque { font-weight: 700; font-size: 1.1rem; }
+.utilisateur { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #e1f5ee; color: #085041; font-weight: 700;
+}
+.nom { font-weight: 600; }
+.btn-contour {
+  padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px; background: transparent; color: #fff;
+  font-size: 0.9rem; cursor: pointer;
+}
+.btn-contour:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Contenu pleine largeur */
+.contenu { width: 100%; padding: 24px; }
+h1 { margin: 0 0 8px; font-size: 1.6rem; color: #085041; }
+
+.message { min-height: 1.2em; margin: 0 0 8px; font-size: 0.9rem; }
+.message.erreur { color: #a32d2d; }
+
+/* Champs et boutons */
+input, select {
+  padding: 10px; border: 1px solid #b4b2a9; border-radius: 8px;
+  font-family: inherit; font-size: 1rem; background: #fff;
+}
+input:focus, select:focus { outline: 2px solid #0f6e56; border-color: transparent; }
+.btn {
+  padding: 10px 20px; border: 0; border-radius: 8px;
+  background: #0f6e56; color: #fff; font-size: 1rem; cursor: pointer;
+}
+.btn:hover { background: #085041; }
+
+/* Barre d'outils */
+.outils {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 16px;
+  margin-bottom: 20px; padding: 14px 16px;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+.form-ajout { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 520px; }
+.form-ajout input[type="text"] { flex: 2 1 220px; }
+.tri { display: flex; align-items: center; gap: 8px; }
+.tri label { font-weight: 600; font-size: 0.9rem; }
+
+/* Tableau en colonnes */
+.tableau {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.colonne {
+  min-height: 220px; padding: 14px;
+  background: #e8e6dc; border-radius: 12px;
+  border-top: 4px solid #888780;
+}
+.colonne[data-statut="en_cours"] { border-top-color: #ba7517; }
+.colonne[data-statut="terminee"] { border-top-color: #0f6e56; }
+.colonne h2 {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 12px; font-size: 1rem;
+}
+.compteur {
+  padding: 1px 10px; border-radius: 999px;
+  background: #fff; font-size: 0.85rem;
+}
+
+.liste {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 0; padding: 0; list-style: none;
+}
+
+/* Une tâche */
+.tache {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.tache .titre { font-weight: 600; word-break: break-word; }
+.tache.terminee .titre { text-decoration: line-through; color: #888780; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.date { font-size: 0.85rem; color: #5f5e5a; }
+.date.retard { color: #a32d2d; font-weight: 600; }
+
+.badge { padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; }
+.badge.basse { background: #e1f5ee; color: #085041; }
+.badge.moyenne { background: #faeeda; color: #633806; }
+.badge.haute { background: #fcebeb; color: #791f1f; }
+
+.actions { display: flex; gap: 8px; }
+.actions select { flex: 1; padding: 6px; font-size: 0.9rem; }
+.btn-suppr {
+  padding: 6px 12px; border: 0; border-radius: 8px;
+  background: #fcebeb; color: #a32d2d; font-size: 0.85rem; cursor: pointer;
+}
+.btn-suppr:hover { background: #f7c1c1; }
+
+.vide { padding: 10px 0; text-align: center; font-size: 0.9rem; color: #5f5e5a; }
+
+/* Petits écrans : les colonnes s'empilent */
+@media (max-width: 900px) {
+  .tableau { grid-template-columns: 1fr; }
+  .nom { display: none; }
+  .contenu { padding: 16px; }
+}

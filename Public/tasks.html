@@ -4,18 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mes tâches</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <main class="carte">
+  <header class="navbar">
+    <div class="marque">Gestionnaire de tâches</div>
+    <div class="utilisateur">
+      <span id="avatar" class="avatar"></span>
+      <span id="nom-utilisateur" class="nom"></span>
+      <button id="deconnexion" class="btn-contour">Se déconnecter</button>
+    </div>
+  </header>
+
+  <main class="contenu">
     <h1>Mes tâches</h1>
-    <p>Connexion réussie. La liste arrive à l'étape suivante.</p>
-    <button id="deconnexion">Se déconnecter</button>
+    <p id="message" class="message"></p>
+
+    <section class="outils">
+      <form id="form-tache" class="form-ajout">
+        <input type="text" id="titre" placeholder="Nouvelle tâche..." maxlength="200" required>
+        <select id="priorite">
+          <option value="basse">Priorité basse</option>
+          <option value="moyenne" selected>Priorité moyenne</option>
+          <option value="haute">Priorité haute</option>
+        </select>
+        <input type="date" id="date-limite">
+        <button type="submit" class="btn">Ajouter</button>
+      </form>
+
+      <div class="tri">
+        <label for="tri">Trier par</label>
+        <select id="tri">
+          <option value="recent">Plus récentes</option>
+          <option value="priorite">Priorité</option>
+          <option value="date">Date limite</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="tableau">
+      <div class="colonne" data-statut="a_faire">
+        <h2>À faire <span class="compteur" id="compteur-a_faire">0</span></h2>
+        <ul class="liste" id="liste-a_faire"></ul>
+      </div>
+      <div class="colonne" data-statut="en_cours">
+        <h2>En cours <span class="compteur" id="compteur-en_cours">0</span></h2>
+        <ul class="liste" id="liste-en_cours"></ul>
+      </div>
+      <div class="colonne" data-statut="terminee">
+        <h2>Terminées <span class="compteur" id="compteur-terminee">0</span></h2>
+        <ul class="liste" id="liste-terminee"></ul>
+      </div>
+    </section>
   </main>
 
   <script src="js/api.js"></script>
-  <script>
-    document.getElementById('deconnexion').addEventListener('click', logout);
-  </script>
+  <script src="js/tasks.js"></script>
 </body>
 </html>

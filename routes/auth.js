@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const pool = require('../db');
 const jwt = require('jsonwebtoken');
+const verifierToken = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -63,6 +64,22 @@ router.post('/login', async (req, res) => {
       token,
       user: { id: user.id, nom: user.nom, email: user.email },
     });
+  } catch (erreur) {
+    console.error(erreur);
+    res.status(500).json({ erreur: 'Erreur serveur' });
+  }
+});
+router.get('/me', verifierToken, async (req, res) => {
+  try {
+    const resultat = await pool.query(
+      'SELECT id, nom, email FROM users WHERE id = $1',
+      [req.user.id]
+    );
+
+    if (resultat.rowCount === 0) {
+      return res.status(404).json({ erreur: 'Utilisateur introuvable' });
+    }
+    res.json(resultat.rows[0]);
   } catch (erreur) {
     console.error(erreur);
     res.status(500).json({ erreur: 'Erreur serveur' });

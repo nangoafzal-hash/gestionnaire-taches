@@ -1,4 +1,5 @@
 const API = '/api';
+const ROUTES_PUBLIQUES = ['/auth/login', '/auth/register'];
 
 function getToken() {
   return localStorage.getItem('token');
@@ -23,7 +24,7 @@ async function appel(chemin, options = {}) {
   const reponse = await fetch(API + chemin, { ...options, headers });
   const donnees = await reponse.json().catch(() => ({}));
 
-  if (reponse.status === 401 && !chemin.startsWith('/auth')) {
+  if (reponse.status === 401 && !ROUTES_PUBLIQUES.includes(chemin)) {
     logout();
   }
   if (!reponse.ok) {
