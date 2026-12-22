@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="carte">
+    <h1>Créer un compte</h1>
+    <form id="form-inscription">
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" required>
+
+      <label for="mot-de-passe">Mot de passe (8 caractères minimum)</label>
+      <input type="password" id="mot-de-passe" minlength="8" required>
+
+      <button type="submit">S'inscrire</button>
+      <p id="message" class="message"></p>
+    </form>
+    <p class="lien">Déjà un compte ? <a href="login.html">Se connecter</a></p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

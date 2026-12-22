@@ -1,11 +1,14 @@
+const path = require('path');
 require('dotenv').config();
 const express = require('express');
 const pool = require('./db');
 const authRoutes = require('./routes/auth');
 const verifierToken = require('./middleware/auth');
 
+
 const app = express();
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/auth', authRoutes);
 

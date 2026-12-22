@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, Arial, sans-serif;
+  background: #f1efe8;
+  color: #2c2c2a;
+}
+
+.carte {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin-top: 0; font-size: 1.5rem; color: #085041; }
+
+label { display: block; margin: 14px 0 4px; font-weight: 600; font-size: 0.9rem; }
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b4b2a9;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+input:focus { outline: 2px solid #0f6e56; border-color: transparent; }
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f6e56;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: #085041; }
+
+.message { min-height: 1.2em; margin: 12px 0 0; font-size: 0.9rem; }
+.message.erreur { color: #a32d2d; }
+.message.succes { color: #0f6e56; }
+
+.lien { text-align: center; margin-bottom: 0; font-size: 0.9rem; }
+a { color: #0f6e56; }
