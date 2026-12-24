@@ -1,7 +1,7 @@
 {
   "name": "gestionnaire-taches",
   "version": "1.0.0",
-  "description": "",
+  "description": "Application web de gestion de tâches : API REST avec Node.js, Express, PostgreSQL et JWT",
   "main": "server.js",
  "scripts": {
   "start": "node server.js",
